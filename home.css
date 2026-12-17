@@ -1,6 +1,29 @@
 /* Homepage-specific layout; shared site colors and typography are inherited. */
 .home-hero{display:block}
-.home-hero .hero-copy{max-width:820px}
+.home-introduction{
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  grid-template-areas:"identity portrait" "education portrait";
+  column-gap:clamp(36px,5vw,64px);
+  margin-bottom:26px;
+}
+.home-identity{grid-area:identity;align-self:end}
+.home-portrait{grid-area:portrait;align-self:center;display:block;width:100%;height:auto}
+.home-introduction .bio{grid-area:education;align-self:start;margin-bottom:0}
+@media(max-width:940px){
+  .home-introduction{grid-template-areas:"identity portrait" "education education";row-gap:24px}
+  .home-identity{align-self:center}
+  .home-identity .hero-subtitle{margin-bottom:0}
+}
+@media(max-width:680px){
+  .home-introduction{grid-template-columns:1fr;grid-template-areas:"identity" "portrait" "education";gap:22px;margin-bottom:17px}
+  .home-portrait{max-width:500px}
+}
+@media(max-width:360px){
+  .home-identity .eyebrow{font-size:11px;letter-spacing:.08em}
+  .home-identity h1{font-size:46px}
+  .home-identity .hero-subtitle{font-size:25px}
+}
 .home-hero .bio{max-width:780px;font-size:17px;line-height:1.85}
 .home-hero .research-intro{color:var(--ink)}
 .home-hero .site-purpose{margin-top:24px}
